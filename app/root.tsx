@@ -9,24 +9,28 @@ import {
 import type { LinksFunction, MetaFunction } from "@remix-run/cloudflare";
 import { cssBundleHref } from "@remix-run/css-bundle";
 import { createWebsiteSchema, createOrganizationSchema } from "~/utils/schema";
+import { getTranslations } from "~/utils/i18n";
 
 import styles from "./tailwind.css";
 import animations from "./styles/animations.css";
 
 export const meta: MetaFunction = () => {
+  // root页面默认使用中文
+  const t = getTranslations('zh');
+  
   return [
-    { title: "黄大仙灵签殿堂 | 在线求签问事" },
+    { title: `${t.meta.homeTitle} | ${t.title}` },
     { charset: "utf-8" },
     { name: "viewport", content: "width=device-width,initial-scale=1" },
-    { name: "description", content: "黄大仙灵签殿堂提供在线求签服务，传承黄大仙师古法，为您指引迷津。通过专业的签文解释和运势分析，帮助您趋吉避凶。" },
-    { name: "keywords", content: "黄大仙,求签,灵签,运势,在线求签,签文解释,运程预测" },
-    { property: "og:title", content: "黄大仙灵签殿堂 | 在线求签问事" },
-    { property: "og:description", content: "黄大仙灵签殿堂提供在线求签服务，传承黄大仙师古法，为您指引迷津。" },
+    { name: "description", content: t.meta.homeDescription },
+    { name: "keywords", content: t.meta.homeKeywords },
+    { property: "og:title", content: `${t.meta.homeTitle} | ${t.title}` },
+    { property: "og:description", content: t.meta.homeDescription },
     { property: "og:type", content: "website" },
     { property: "og:url", content: "https://pooclouds.uk" },
     { name: "twitter:card", content: "summary" },
-    { name: "twitter:title", content: "黄大仙灵签殿堂 | 在线求签问事" },
-    { name: "twitter:description", content: "黄大仙灵签殿堂提供在线求签服务，传承黄大仙师古法，为您指引迷津。" },
+    { name: "twitter:title", content: `${t.meta.homeTitle} | ${t.title}` },
+    { name: "twitter:description", content: t.meta.homeDescription },
   ];
 };
 

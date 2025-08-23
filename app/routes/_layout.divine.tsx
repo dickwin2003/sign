@@ -1,20 +1,37 @@
-import { json, redirect, type LoaderFunctionArgs, type ActionFunctionArgs } from "@remix-run/cloudflare";
+import { json, redirect, type LoaderFunctionArgs, type ActionFunctionArgs, type MetaFunction } from "@remix-run/cloudflare";
 import { Form, useLoaderData } from "@remix-run/react";
 import { useState, useEffect } from "react";
+import { createMetaTags } from "~/utils/meta";
+import { getTranslations, getCurrentLanguage } from "~/utils/i18n";
+
+export const meta: MetaFunction = () => {
+  const t = getTranslations('zh'); // 默认使用中文
+  return createMetaTags(
+    t.divine.title,
+    t.meta.homeDescription,
+    t.meta.homeKeywords,
+    t.ui.siteName,
+    "/divine"
+  );
+};
 
 export async function loader({ request }: LoaderFunctionArgs) {
   const url = new URL(request.url);
   const signNumber = url.searchParams.get("signNumber");
+  const lang = getCurrentLanguage(url.searchParams);
+  const t = getTranslations(lang);
   
   if (!signNumber) {
     return redirect("/");
   }
 
-  return json({ signNumber });
+  return json({ signNumber, t });
 }
 
 export async function action({ request }: ActionFunctionArgs) {
   const formData = await request.formData();
+  const url = new URL(request.url);
+  const lang = getCurrentLanguage(url.searchParams);
   const signNumber = formData.get("signNumber");
   const intent = formData.get("intent");
   
@@ -25,19 +42,19 @@ export async function action({ request }: ActionFunctionArgs) {
     
     // 如果是阴杯，返回首页重新求签
     if (cupResult === "yin") {
-      return redirect("/");
+      return redirect(`/?lang=${lang}`);
     }
     
     // 如果是圣杯（阳杯），进入解签页面
-    return redirect(`/result?signNumber=${signNumber}`);
+    return redirect(`/result?signNumber=${signNumber}&lang=${lang}`);
   }
   
   // 其他情况返回首页
-  return redirect("/");
+  return redirect(`/?lang=${lang}`);
 }
 
 export default function Divine() {
-  const { signNumber } = useLoaderData<typeof loader>();
+  const { signNumber, t } = useLoaderData<typeof loader>();
   const [isShaking, setIsShaking] = useState(false);
 
   // 投掷圣杯的动画效果
@@ -58,8 +75,8 @@ export default function Divine() {
           <div className="mb-3">
             <i className="fas fa-hands-praying text-yellow-800/90 text-3xl"></i>
           </div>
-          <h2 className="text-xl font-bold text-yellow-900 mb-2">投掷圣杯</h2>
-          <p className="text-yellow-900/80 text-xs">诚心祈祷，等待神明指示</p>
+          <h2 className="text-xl font-bold text-yellow-900 mb-2">{t.divine.title}</h2>
+          <p className="text-yellow-900/80 text-xs">{t.divine.subtitle}</p>
         </div>
       </div>
 
@@ -87,7 +104,7 @@ export default function Divine() {
             className="w-full py-3 px-4 text-yellow-50 text-base font-medium bg-gradient-to-r from-yellow-800 to-yellow-700 rounded-lg shadow-md transition-all duration-300 hover:from-yellow-700 hover:to-yellow-600 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-yellow-700 focus:ring-offset-2 focus:ring-offset-yellow-50 disabled:opacity-50"
           >
             <i className="fas fa-hands-praying mr-2"></i>
-            {isShaking ? '诚心祈祷...' : '投掷圣杯'}
+            {isShaking ? t.divine.praying : t.divine.throwButton}
           </button>
         </Form>
       </div>
@@ -97,7 +114,7 @@ export default function Divine() {
         <div className="bg-white/60 rounded-lg p-3 border border-yellow-900/10">
           <p className="text-yellow-900/80 text-xs leading-5">
             <i className="fas fa-info-circle mr-1 text-yellow-700"></i>
-            投掷圣杯时需虔诚祈祷。若得圣杯（阳杯），则可解签；若为阴杯，需重新求签。
+            {t.divine.explanation}
           </p>
         </div>
       </div>

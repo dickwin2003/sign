@@ -1,13 +1,31 @@
 import { useEffect, useState } from "react";
 import { getRandomSign, type SignRecord } from "~/utils/signUtils";
 import Layout from "~/components/Layout";
+import { useSearchParams } from "@remix-run/react";
+import { getCurrentLanguage, getTranslations } from "~/utils/i18n";
+import type { MetaFunction } from "@remix-run/cloudflare";
+import { createMetaTags } from "~/utils/meta";
+
+export const meta: MetaFunction = () => {
+  const t = getTranslations('zh'); // 默认使用中文
+  return createMetaTags(
+    t.pages.fortune.title,
+    t.meta.homeDescription,
+    t.meta.homeKeywords,
+    t.ui.siteName,
+    "/fortune"
+  );
+};
 
 export default function Fortune() {
   const [sign, setSign] = useState<SignRecord | null>(null);
+  const [searchParams] = useSearchParams();
+  const currentLang = getCurrentLanguage(searchParams);
+  const t = getTranslations(currentLang);
 
   useEffect(() => {
-    setSign(getRandomSign());
-  }, []);
+    setSign(getRandomSign(currentLang));
+  }, [currentLang]);
 
   if (!sign) {
     return (
@@ -26,7 +44,7 @@ export default function Fortune() {
           <div className="bg-gradient-to-b from-yellow-50 to-amber-50 rounded-lg border-2 border-yellow-900/20 p-6">
             <h1 className="text-2xl font-bold text-yellow-900 mb-6 text-center font-serif flex items-center justify-center gap-2">
               <span className="text-2xl">🐢</span>
-              求籤問事
+              {t.pages.fortune.title}
             </h1>
             <div className="text-center mb-6">
               <h2 className="text-xl font-bold text-red-700 mb-2">{sign.qt}</h2>
@@ -34,15 +52,15 @@ export default function Fortune() {
             </div>
             <div className="space-y-4">
               <div>
-                <h3 className="font-bold text-red-700 mb-2">籤詩</h3>
+                <h3 className="font-bold text-red-700 mb-2">{t.pages.fortune.poem}</h3>
                 <p className="text-gray-800 whitespace-pre-line">{sign.qs}</p>
               </div>
               <div>
-                <h3 className="font-bold text-red-700 mb-2">解曰</h3>
+                <h3 className="font-bold text-red-700 mb-2">{t.pages.fortune.explanation}</h3>
                 <p className="text-gray-800 whitespace-pre-line">{sign.jy}</p>
               </div>
               <div>
-                <h3 className="font-bold text-red-700 mb-2">小結</h3>
+                <h3 className="font-bold text-red-700 mb-2">{t.pages.fortune.summary}</h3>
                 <p className="text-gray-800 whitespace-pre-line">{sign.xj}</p>
               </div>
             </div>

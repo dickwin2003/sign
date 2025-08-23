@@ -1,22 +1,29 @@
-export function createWebsiteSchema() {
+import { getTranslations, type LanguageCode } from "~/utils/i18n";
+
+export function createWebsiteSchema(lang: LanguageCode = 'zh') {
+  const t = getTranslations(lang);
+  const langCode = lang === 'zh' ? 'zh-CN' : lang === 'tr' ? 'zh-HK' : 'ja';
+  
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "黄大仙灵签殿堂",
+    "name": t.title,
     "url": "https://pooclouds.uk",
-    "description": "在线求签问事，传承黄大仙师古法，为您指引迷津。",
-    "inLanguage": "zh-HK"
+    "description": t.meta.homeDescription,
+    "inLanguage": langCode
   };
 }
 
-export function createOrganizationSchema() {
+export function createOrganizationSchema(lang: LanguageCode = 'zh') {
+  const t = getTranslations(lang);
+  
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "黄大仙灵签殿堂",
+    "name": t.title,
     "url": "https://pooclouds.uk",
     "logo": "https://pooclouds.uk/images/logo.png",
-    "description": "传承黄大仙师古法，为众生提供求签问事服务。"
+    "description": t.subtitle
   };
 }
 
@@ -33,18 +40,21 @@ export function createBreadcrumbSchema(items: Array<{name: string, url: string}>
   };
 }
 
-export function createDivinationServiceSchema() {
+export function createDivinationServiceSchema(lang: LanguageCode = 'zh') {
+  const t = getTranslations(lang);
+  const langCode = lang === 'zh' ? 'zh-CN' : lang === 'tr' ? 'zh-HK' : 'ja';
+  
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    "name": "黄大仙灵签在线求签",
+    "name": `${t.title}在线求签`,
     "provider": {
       "@type": "Organization",
-      "name": "黄大仙灵签殿堂"
+      "name": t.title
     },
-    "description": "提供在线求签服务，包括圣杯确认和详细解签服务",
-    "serviceType": "灵签服务",
-    "areaServed": "全球",
-    "availableLanguage": ["zh-HK", "zh-CN"]
+    "description": t.meta.homeDescription,
+    "serviceType": lang === 'jp' ? "霊籤サービス" : "灵签服务",
+    "areaServed": lang === 'jp' ? "全世界" : "全球",
+    "availableLanguage": ["zh-HK", "zh-CN", "ja"]
   };
 }
