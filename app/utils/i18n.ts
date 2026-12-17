@@ -62,7 +62,7 @@ export const translations = {
       about: '關於本殿'
     },
     footer: {
-      copyright: '© 2025 版權所有 • 虔誠求籤 • 謹慎參考'
+      copyright: '© 2027 版權所有 • 虔誠求籤 • 謹慎參考'
     },
     meta: {
       homeTitle: '在線求簽問事',
@@ -195,7 +195,7 @@ export const translations = {
       about: '關於本殿'
     },
     footer: {
-      copyright: '© 2024 版權所有 • 虔誠求籤 • 謹慎參考'
+      copyright: '© 2027 版權所有 • 虔誠求籤 • 謹慎參考'
     },
     meta: {
       homeTitle: '在線求籤問事',
@@ -328,7 +328,7 @@ export const translations = {
       about: '当殿について'
     },
     footer: {
-      copyright: '© 2024 著作権所有 • 真心占い • 慎重参考'
+      copyright: '© 2027 著作権所有 • 真心占い • 慎重参考'
     },
     meta: {
       homeTitle: 'オンライン占い相談',

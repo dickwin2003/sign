@@ -3,8 +3,7 @@
   "sideEffects": false,
   "type": "module",
   "scripts": {
-    "build": "npm run build:css && remix build",
-    "build:css": "tailwindcss -m -i ./app/tailwind.css -o ./app/tailwind.css",
+    "build": "remix build",
     "dev": "remix dev -c \"npm run start\"",
     "start": "wrangler pages dev --d1=DB --compatibility-date=2023-06-21 --ip 0.0.0.0 ./public",
     "typecheck": "tsc",
