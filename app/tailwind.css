@@ -6,3 +6,46 @@ html,
 body {
   @apply bg-white;
 }
+
+/*
+ * Literal gradient fallbacks.
+ * Tailwind's gradient utilities rely on nested CSS custom properties
+ * (--tw-gradient-*-position with empty values), which some browsers/WebViews
+ * fail to resolve, making the whole background-image invalid. These rules use
+ * explicit color values and win by specificity.
+ */
+.from-red-900.to-red-800 {
+  background-image: linear-gradient(to bottom, #7f1d1d, #991b1b);
+}
+
+.from-red-800.to-red-900 {
+  background-image: linear-gradient(to bottom, #991b1b, #7f1d1d);
+}
+
+.from-yellow-50\/30.to-yellow-100\/30 {
+  background-image: linear-gradient(to bottom, rgba(254, 252, 232, 0.3), rgba(254, 249, 195, 0.3));
+}
+
+.from-yellow-50.to-amber-100\/70 {
+  background-image: linear-gradient(to bottom, #fefce8, rgba(254, 243, 199, 0.7));
+}
+
+.from-yellow-50.to-amber-50 {
+  background-image: linear-gradient(to bottom, #fefce8, #fffbeb);
+}
+
+.from-yellow-800.to-yellow-700 {
+  background-image: linear-gradient(to right, #854d0e, #a16207);
+}
+
+.from-yellow-700.to-yellow-600:hover {
+  background-image: linear-gradient(to right, #a16207, #ca8a04);
+}
+
+.from-amber-200.to-yellow-200 {
+  background-image: linear-gradient(to right, #fde68a, #fef08a);
+}
+
+.from-amber-300.to-yellow-300:hover {
+  background-image: linear-gradient(to right, #fcd34d, #fde047);
+}
